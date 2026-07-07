@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "discord-olympus"
+version = "0.1.0"
+description = "RPG-style Discord bot that hands out quests based on member attributes and the server's purpose, with a chat/voice leveling system."
+authors = []
+packages = [
+    { include = "core" },
+    { include = "bot" },
+    { include = "api" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+"discord.py" = "^2.4.0"
+fastapi = "^0.115.0"
+uvicorn = { extras = ["standard"], version = "^0.30.0" }
+pydantic = "^2.8.0"
+python-dotenv = "^1.0.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

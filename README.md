@@ -80,24 +80,22 @@ api/
    `DISCORD_DEV_GUILD_ID` to your test server's ID while developing — it
    makes slash commands sync instantly instead of waiting up to an hour for
    a global sync.
-4. Create a virtual environment and install dependencies:
+4. Install dependencies with [Poetry](https://python-poetry.org/):
 
    ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -r requirements.txt
+   poetry install
    ```
 
 5. Run the bot:
 
    ```bash
-   python -m bot.main
+   poetry run python -m bot.main
    ```
 
 6. (Optional) Run the read-only API alongside it, from the repo root:
 
    ```bash
-   uvicorn api.main:app --host 0.0.0.0 --port 8000
+   poetry run uvicorn api.main:app --host 0.0.0.0 --port 8000
    ```
 
 Both processes read `DATABASE_PATH` from `.env` and point at the same
